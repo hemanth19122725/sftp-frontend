@@ -1,0 +1,41 @@
+<h2>SFTP Connect</h2>
+<form (ngSubmit)="connect()">
+  <input [(ngModel)]="connectData.host" name="host" placeholder="Host" required>
+  <input [(ngModel)]="connectData.username" name="username" placeholder="Username" required>
+  <input [(ngModel)]="connectData.password" name="password" type="password" placeholder="Password" required>
+  <input [(ngModel)]="connectData.remote_path" name="remote_path" placeholder="Remote Path" required>
+  <button type="submit">Connect</button>
+</form>
+
+<hr>
+
+<button (click)="listFiles()">List Files</button>
+<ul>
+  <li *ngFor="let f of fileList">{{ f }}</li>
+</ul>
+
+<hr>
+
+<h3>Upload File</h3>
+<input type="file" (change)="onFileSelected($event)">
+<button (click)="upload()">Upload</button>
+
+<hr>
+
+<h3>Download File</h3>
+<input [(ngModel)]="downloadFilename" placeholder="Filename to download">
+<button (click)="download()">Download</button>
+
+<hr>
+
+<h3>Delete File</h3>
+<input [(ngModel)]="deleteFilename" placeholder="Filename to delete">
+<button (click)="delete()">Delete</button>
+
+<hr>
+
+<button (click)="disconnect()">Disconnect</button>
+
+<hr>
+
+<div *ngFor="let msg of messages">{{ msg }}</div>
